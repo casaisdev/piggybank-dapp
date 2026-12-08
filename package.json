@@ -53,5 +53,10 @@
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "ethers": {
+      "ws": "^8.23.1"
+    }
+  }
 }
