@@ -43,6 +43,7 @@ The smart contract is deployed on the Sepolia Testnet at the following address:
 ### Frontend
 
 - **React.js**: Framework for building the user interface.
+- **Vite**: Build tool and development server.
 - **Tailwind CSS**: A utility-first CSS framework for responsive design.
 - **ethers.js**: A library to interact with the Ethereum blockchain.
 - **MetaMask**: Browser extension for managing the user's wallet.
@@ -57,7 +58,7 @@ The smart contract is deployed on the Sepolia Testnet at the following address:
 
 ## 📦 Prerequisites
 
-- **Node.js** (v16 or higher recommended).
+- **Node.js** (v20.19+ or v22.12+ required by Vite; v22 recommended).
 - **MetaMask** browser extension installed.
 - **Smart Contract Deployment**: Ensure the contract is deployed on the Sepolia network.
 
@@ -85,16 +86,16 @@ npm install
 Create a `.env` file in the root of the project directory with the following content:
 
 ```bash
-REACT_APP_CONTRACT_ADDRESS=0xc810bf49064D3eC2e1583a143948eD35f11d3E30
-REACT_APP_NETWORK=sepolia
+VITE_CONTRACT_ADDRESS=0xc810bf49064D3eC2e1583a143948eD35f11d3E30
+VITE_NETWORK=sepolia
 ```
 
 ### 3. Start the Development Server
 
-Run the following command to start the app in development mode:
+Run the following command to start the app in development mode (Vite):
 
 ```bash
-npm start
+npm run dev
 ```
 
 The application will be available at [http://localhost:3000](http://localhost:3000).
@@ -115,8 +116,8 @@ npm run build
 
 Connect this repository to Vercel. Set up the following environment variables in the Vercel dashboard:
 
-- `REACT_APP_CONTRACT_ADDRESS`
-- `REACT_APP_NETWORK`
+- `VITE_CONTRACT_ADDRESS`
+- `VITE_NETWORK`
 
 Deploy the application to production.
 
@@ -126,10 +127,17 @@ Deploy the application to production.
 
 ### Frontend
 
-To run frontend tests, use the following command:
+To run the frontend unit tests (Vitest), use the following command:
 
 ```bash
 npm test
+```
+
+To run the end-to-end smoke test (Playwright) against the production build:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
 ```
 
 ### Backend
@@ -190,8 +198,8 @@ This project is licensed under the MIT License. See the LICENSE file for more de
 
 #### Environment Variables:
 
-- `REACT_APP_CONTRACT_ADDRESS`: Smart contract address.  
-- `REACT_APP_NETWORK`: Deployment network (Sepolia).
+- `VITE_CONTRACT_ADDRESS`: Smart contract address.  
+- `VITE_NETWORK`: Deployment network (Sepolia).
 
 ---
 
@@ -225,7 +233,7 @@ This project is licensed under the MIT License. See the LICENSE file for more de
 
 #### Frontend:
 
-- Unit tests with Jest. Available scripts in `package.json`.
+- Unit tests with Vitest and a Playwright smoke test. Available scripts in `package.json`.
 
 #### Backend:
 
